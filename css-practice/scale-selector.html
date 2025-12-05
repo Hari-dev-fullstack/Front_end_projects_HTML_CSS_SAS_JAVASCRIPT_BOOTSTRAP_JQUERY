@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the scale attribute in transform</title>
+    <style>
+      img:hover {
+        /* transform: rotateY(90deg); */
+        /* transform:scale(3); */
+        transform: skew(60deg);
+        transition: 4s;
+      }
+      img {
+        transition: 4s;
+      }
+      .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 900px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img src="../../Public/Images/Newyork.jpg" height="300px" width="500px" />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Working with the TextBox Elements</title>
+    <style>
+      .form_2 {
+        margin-top: 20px;
+      }
+      .form_3 {
+        margin-top: 20px;
+      }
+      .form_4 {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <form class="form_1">
+      Name:
+      <input
+        type="text"
+        name="text"
+        value="Hari"
+        autofocus
+        readonly
+        disabled
+        size="20"
+        placeholder="enter your name.."
+      />
+      <button>Submit</button>
+    </form>
+
+    <form class="form_2">
+      <fieldset>
+        <legend>Pyament details</legend>
+        <dl>
+          <dt>Card Number</dt>
+          <dd><input type="text" name="text" /></dd>
+          <dt>CVV</dt>
+          <dd><input type="text" size="4" /></dd>
+          <dt>Expiry</dt>
+          <dd><input type="text" size="4" /></dd>
+          <dt>Mobile</dt>
+          <dd>
+            <input type="text" placeholder="+91" size="3" />-<input
+              type="text"
+              placeholder="10 digites mobile number"
+            />
+          </dd>
+        </dl>
+        <button>Submit</button>
+      </fieldset>
+    </form>
+
+    <form class="form_3">
+      Name with min max
+      <input
+        id="id"
+        class="form-cls"
+        type="text"
+        name="Name with min max"
+        minlength="5"
+        maxlength="7"
+      />
+      <button>Submit</button>
+    </form>
+    <form class="form_4">
+      Required name
+      <input type="text" name="text" required />
+      <button>Submit</button>
+    </form>
+
+    <form class="form_5">
+      <div align="center">
+        <h1>GOOGLE</h1>
+        <input type="text" name="text" size="40" list="terms" />
+        <datalist id="terms">
+          <option>JavaScript Tutorial</option>
+          <option>JavaScript Example</option>
+          <option>HTML Tutorial</option>
+          <option>HTML Example</option>
+          <option>CSS Tutorial</option>
+          <option>CSS Example</option>
+        </datalist>
+        <br /><br />
+        <button>Search</button>
+      </div>
+    </form>
+  </body>
+</html>

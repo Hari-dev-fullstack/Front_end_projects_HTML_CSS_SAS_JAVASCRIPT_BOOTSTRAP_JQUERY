@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the transistion property</title>
+    <style>
+      .tran-prop {
+        height: 200px;
+        width: 300px;
+        background-color: black;
+        transition-duration: 3s;
+      }
+      .tran-prop:hover {
+        width: 1800px;
+        /* transition-duration: 5s; */
+        /* transition-property: width;
+         */
+        transition-timing-function: ease-in;
+        background-color: red;
+      }
+      /* .tran-prop {
+        transition: 3s;
+      } */
+    </style>
+  </head>
+  <body>
+    <div class="tran-prop"></div>
+  </body>
+</html>

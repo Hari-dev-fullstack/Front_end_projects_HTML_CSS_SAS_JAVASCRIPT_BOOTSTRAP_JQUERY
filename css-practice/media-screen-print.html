@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with media attributes speech screen print</title>
+    <style type="text/css" media="screen">
+      h1 {
+        background-color: red;
+        color: white;
+        text-align: center;
+      }
+      aside {
+        background-color: black;
+        color: white;
+        width: 100px;
+        height: 100px;
+        padding: 10px;
+        text-align: left;
+      }
+    </style>
+    <style type="text/css" media="print">
+      h1 {
+        background-color: black;
+        border: 2px dotted green;
+        color: white;
+        text-align: left;
+      }
+      aside {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>Ads...</aside>
+    <h1>HTML</h1>
+    <h1>CSS</h1>
+    <h1>JavaScript</h1>
+  </body>
+</html>

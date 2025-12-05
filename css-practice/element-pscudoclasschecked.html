@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the element state pseudo class checked selector</title>
+    <style>
+      #checkbox-selector:checked + span {
+        color: green;
+      }
+      #checkbox-selector + span {
+        color: red;
+      }
+      #checkbox-img:checked + span {
+        display: inline;
+      }
+      #checkbox-image + span {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="checkbox" name="checkbox" id="checkbox-selector" /><span>
+      I Accept</span
+    ><br />
+    <div>
+      <input type="checkbox" name="checkbox" id="checkbox-img" /><span>
+        I don't accept
+        <img
+          src="../../Public/Images/card3.jpeg"
+          alt="card3"
+          height="40"
+          width="40"
+      /></span>
+      <br />
+      <br />
+    </div>
+  </body>
+</html>

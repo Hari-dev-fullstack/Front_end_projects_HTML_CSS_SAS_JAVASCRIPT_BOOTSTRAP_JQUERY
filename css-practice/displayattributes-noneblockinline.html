@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the display attaribute none, block, inline</title>
+    <style>
+      ul {
+        display: block;
+      }
+      #UserName:valid + span {
+        display: none;
+      }
+      #UserName:invalid + span {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Categories</h2>
+    <ul>
+      <li>Electronics</li>
+      <li>Footware</li>
+      <li>Fashion</li>
+    </ul>
+  </body>
+
+  <body>
+    <dl>
+      <dt>User Name</dt>
+      <dd>
+        <input type="text" name="text" id="UserName" required /><span>
+          Provide the user name</span
+        >
+      </dd>
+    </dl>
+  </body>
+</html>

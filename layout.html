@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout</title>
+    <style>
+      header,
+      footer {
+        background-color: tomato;
+        text-align: center;
+        padding: 5px;
+        border: 2px solid black;
+        border-radius: 4px;
+        margin: 20px;
+      }
+      section {
+        height: 500px;
+        display: grid;
+        grid-template-columns: 2fr 7fr 3fr;
+      }
+      figure {
+        border: 2px dotted black;
+        width: 150px;
+        height: 150px;
+        padding: 15px;
+      }
+      article {
+        background-color: red;
+        color: white;
+        width: 150px;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      aside {
+        border: 2px solid black;
+        height: 150px;
+        width: 150px;
+        padding: 10px;
+        color: red;
+      }
+      nav div {
+        background-color: tomato;
+        color: white;
+        padding: 10px;
+        width: 120px;
+        margin-left: -18px;
+        margin-top: 10px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>Amazon shopping</header>
+    <section>
+      <nav>
+        <menu>
+          <div>Home</div>
+          <div>Electonics</div>
+          <div>Footwear</div>
+          <div>Fashion</div>
+        </menu>
+      </nav>
+      <main>
+        Shopping | Online
+        <figure>
+          Images
+          <figcaption>Samsung TV</figcaption>
+        </figure>
+        <article>Sale ends on 02/02/25</article>
+        <div>Sale 50% on Electronics</div>
+        <dialog open>help..?</dialog>
+      </main>
+      <aside>ads..</aside>
+    </section>
+    <footer>&copy; copyright 2022</footer>
+  </body>
+</html>

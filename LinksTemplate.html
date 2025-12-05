@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Links Template with contenet how we show its working process</title>
+    <style>
+      .topics {
+        border: 2px solid black;
+        background-color: gray;
+        color: white;
+        margin-bottom: 20px;
+        padding: 10px;
+      }
+      .values {
+        list-style: none;
+      }
+      nav {
+        /* display: inline; */
+        color: white;
+        background-color: black;
+        margin-right: 10px;
+      }
+      li {
+        display: inline;
+        margin-left: 20px;
+      }
+      .topics:target {
+        background-color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="values">
+      <ul>
+        <li><a href="#html">HTML</a></li>
+        <li><a href="#css">CSS</a></li>
+        <li><a href="#JS">JavaScript</a></li>
+      </ul>
+    </nav>
+    <div class="topics" id="html">
+      <h1>HTML</h1>
+      <p>It's a Markup Language.</p>
+    </div>
+    <div class="topics" id="css">
+      <h1>CSS</h1>
+      <p>It desfines Style for HTML.</p>
+    </div>
+    <div class="topics" id="JS">
+      <h1>JavaScript</h1>
+      <p>It is a programming lanuage.</p>
+    </div>
+  </body>
+</html>

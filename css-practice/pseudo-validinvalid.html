@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Working with the valid invalid and in-range and out of range selectors
+    </title>
+    <style>
+      #input-value:invalid + div {
+        display: block;
+      }
+      #input-value:valid + div {
+        display: none;
+      }
+
+      #mobile-name:valid + div {
+        display: none;
+      }
+      #mobile-name:invalid + div {
+        display: block;
+      }
+      #range-value:in-range + div {
+        display: none;
+      }
+      #range-value:out-of-range + div {
+        display: block;
+      }
+      #range-value:in-range + div {
+        color: green;
+      }
+      #range-value:out-of-range {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Register</h1>
+    <div>
+      <dl>
+        <dt>User Name</dt>
+        <dd>
+          <input type="text" name="text" id="input-value" required />
+          <div style="color: red">Priovide the name it's required</div>
+        </dd>
+        <dt>Mobile</dt>
+        <dd>
+          <input
+            type="mobile"
+            name="mobile"
+            id="mobile-name"
+            pattern="\+91\d{10}"
+            required
+          />
+          <div style="color: red">Enter the valid number</div>
+        </dd>
+        <dt>Age</dt>
+        <dd>
+          <input type="number" min="10" max="25" id="range-value" />
+          <div style="color: red">Age b/w the range 10 to 25 only</div>
+        </dd>
+      </dl>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Working with the events</title>
+    <style>
+      .form-login {
+        border: 2px solid tomato;
+        width: 500px;
+        height: 50px;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <form
+      class="form-login"
+      action="page.jsp"
+      novalidate
+      onsubmit="alert('form submitted')"
+      onreset="alert('refresh the form')"
+    >
+      Email Address:
+      <input type="email" name="email" />
+      <button>Submit</button>
+      <button type="reset">Cancel</button>
+    </form>
+  </body>
+</html>

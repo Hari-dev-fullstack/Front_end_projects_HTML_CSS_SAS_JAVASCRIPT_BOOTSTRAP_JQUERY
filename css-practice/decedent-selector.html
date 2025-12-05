@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the decendent child selector</title>
+    <style>
+      div > p {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p>HTML</p>
+      <p>CSS</p>
+      <p>javascript</p>
+      <span><p>angularjs</p></span>
+    </div>
+  </body>
+</html>
+
+<!---the styles changes will apply for direct child elements only and it is should not be applicable for at level of child elements-->

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Element state pseudo class</title>
+    <style>
+      #User:read-only + span {
+        display: inline;
+      }
+      #User + span {
+        display: none;
+      }
+      #User:read-only {
+        background-color: lightgray;
+      }
+    </style>
+  </head>
+  <body>
+    User Name :
+    <input type="text" name="text" value="Hari" id="User" readonly />
+    <span>You can't edit the input because it's a read only</span>
+  </body>
+</html>

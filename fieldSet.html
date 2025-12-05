@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FieldSet</title>
+    <style>
+      dl {
+        display: grid;
+        grid-template-columns: 3fr 9fr;
+      }
+      dt {
+        background-color: gray;
+        color: white;
+        margin-bottom: 10px;
+        padding: 5px;
+      }
+      fieldset {
+        margin-bottom: 20px;
+        border: 1px solid red;
+        box-shadow: 5px 5px 5px black;
+      }
+      legend {
+        font-weight: bold;
+        background-color: yellow;
+        color: red;
+        padding: 5px;
+        text-align: center;
+        width: 150px;
+        border: 1px solid red;
+        box-shadow: 5px 5px 6px black;
+      }
+      h1 {
+        text-shadow: 1px 1px 2px black;
+      }
+    </style>
+  </head>
+  <body>
+    <fieldset>
+      <legend>Personal Information</legend>
+      <dl>
+        <dt>First Name</dt>
+        <dd>Some Name</dd>
+        <dt>Last Name</dt>
+        <dd>some Name</dd>
+        <dt>Fathers Name</dt>
+        <dd>Some Name</dd>
+      </dl>
+    </fieldset>
+    <fieldset>
+      <legend>Address Information</legend>
+      <dl>
+        <dt>City</dt>
+        <dd>Some City</dd>
+        <dt>State</dt>
+        <dd>some state</dd>
+        <dt>Postal Code</dt>
+        <dd>some code</dd>
+      </dl>
+    </fieldset>
+
+    <fieldset>
+      <h1 align="center">Web Technologies</h1>
+    </fieldset>
+  </body>
+</html>

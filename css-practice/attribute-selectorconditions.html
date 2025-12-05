@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the attribute selector conditions</title>
+    <style>
+      p[id] {
+        color: red;
+      }
+      p[class|="Effects"] {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="p1">Para-1</p>
+    <p>para-2</p>
+    <p>para-3</p>
+    <p id="p4">para-4</p>
+    <p>para-5</p>
+    <p>para-6</p>
+    <p id="p7">para-7</p>
+  </body>
+  <br /><br />
+  <body>
+    <p class="Effects">para1</p>
+    <p class="EffectsText">para2</p>
+    <p class="TextEffects">para3</p>
+    <p class="AnimateEffectsText">para4</p>
+    <p class="Effects-Text">para5</p>
+    <p class="Effects Text">para6</p>
+    <p class="Text-Effects">para7</p>
+  </body>
+</html>
+
+<!----attribute selectors working with based on conditions and attribute and value-->

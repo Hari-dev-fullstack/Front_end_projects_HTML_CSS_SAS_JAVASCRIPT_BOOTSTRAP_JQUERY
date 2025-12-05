@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Style sheet rules priority</title>
+    <!---So here if we decalre in diff location with diff attributes all 3 change will be applied on the attribute-->
+    <style>
+      h1 {
+        text-align: center;
+      } /* embeded style 2nd priority for execution*/
+    </style>
+    <link rel="stylesheet" href="../../src/styles/effects.css" />
+    <!-- External style -- 3rd priority for execution -->
+  </head>
+  <body>
+    <h1 style="color: green">HTML</h1>
+    <!----Inline  style-- 1st priority for excution-->
+    <h1>CSS</h1>
+    <h1>JAVASCRIPT</h1>
+  </body>
+</html>

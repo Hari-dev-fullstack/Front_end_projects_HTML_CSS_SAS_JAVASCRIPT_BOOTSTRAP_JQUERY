@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inter Document Links</title>
+    <style>
+      .container {
+        display: grid;
+        grid-template-columns: 3fr 9fr;
+      }
+      iframe {
+        height: 400%;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav>
+        <ol>
+          <li><a href="Apple16prodesign.html">Applemobile</a></li>
+          <li><a href="http://www.amazon.in" target="_blank">Amazon.com</a></li>
+          <li>
+            <a
+              href="javascript:window.open('../Public/Images/card1.png', 'Card1', 'width=500px height=500px' )"
+              >Card1</a
+            >
+          </li>
+          <li>
+            <a href="../assets/others/bill.pdf" target="bodyname">PDF File</a>
+          </li>
+          <li>
+            <a href="../assets/others/1000 English words.docx">Document file</a>
+          </li>
+          <li>
+            <a href="../Public/Images/card2.png">Card 2</a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/embed/UY55burvTP" target="bodyname"
+              >Youtube video</a
+            >
+          </li>
+        </ol>
+      </nav>
+      <main>
+        <iframe name="bodyname"></iframe>
+      </main>
+    </div>
+  </body>
+</html>

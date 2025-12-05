@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the Element states pseudo classes</title>
+    <style>
+      #User + span {
+        display: none;
+      }
+      #User:disabled + span {
+        display: inline;
+      }
+      #User:disabled {
+        background-color: red;
+      }
+      #User:enabled {
+        background-color: aqua;
+      }
+    </style>
+  </head>
+  <body>
+    User Name:
+    <input type="text" name="text" value="Hari" id="User" disabled /><span>
+      We can't modify and submit</span
+    >
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Working with drop down list</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+    <style>
+      #terms:checked + span {
+        color: green;
+      }
+      #terms + span {
+        color: red;
+      }
+      #showPic:checked + div {
+        display: block;
+      }
+      #showPic + div {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="container">
+    <form>
+      <h2>Dopr down List</h2>
+      <div class="form-switch">
+        <input
+          class="form-switch-input"
+          type="checkbox"
+          name="checkbox"
+          value="java"
+          id="terms"
+        />
+        <span>Java</span>
+      </div>
+      <div>
+        <input
+          type="checkbox"
+          name="checkbox"
+          value="python"
+          class="form-switch-input"
+          id="showPic"
+        />
+        Python
+        <div>
+          <img src="../Public/Images/card7.png" width="50" height="50" />
+        </div>
+      </div>
+      <br />
+      <button>Submit</button>
+    </form>
+  </body>
+</html>

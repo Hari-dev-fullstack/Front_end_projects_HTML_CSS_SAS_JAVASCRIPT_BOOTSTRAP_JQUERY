@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Working with the bootstarp cls in forms</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <style>
+      meter {
+        width: 50%;
+        height: 40px;
+      }
+    </style>
+  </head>
+  <body class="container">
+    <form name="frmRegister" class="border w-50 border-5 border-success p-4">
+      <h2>Register User</h2>
+      <div class="mb-4">
+        <label class="form-label" for="userName">User Name</label>
+        <div>
+          <input
+            type="text"
+            class="form-control"
+            name="userName"
+            placeholder="Enter Your name.."
+          />
+          <div>
+            <span class="text-danger">User Name Required</span>
+          </div>
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="password">Password</label>
+        <div>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password..."
+          />
+          <div class="text-warning">4 to 10 Chars</div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="City"></label>Select your city
+        <div>
+          <select class="form-select">
+            <option value="City">Hyderabad</option>
+            <option value="City">Andhra</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="Accept">Accept Terms</label>
+        <div class="form-switch">
+          <input type="checkbox" class="form-check-input" />
+          <label class="form-check-label"> I Accept</label>
+        </div>
+      </div>
+      <div class="mb-4">
+        <button class="btn btn-danger w-100">Register</button>
+      </div>
+    </form>
+  </body>
+</html>

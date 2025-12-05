@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the transition elements</title>
+    <style>
+      .container {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        height: 800px;
+      }
+      .tran-cls:hover {
+        transform: scale(2);
+        transition-duration: 3s;
+        transition-delay: 3s;
+      }
+      img {
+        transition: 2s;
+      }
+    </style>
+  </head>
+  <body class="container">
+    <div class="tran-cls">
+      <img src="../../Public/Images/card2.png" alt="img" />
+    </div>
+  </body>
+</html>

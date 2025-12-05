@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the element classes with behavioural</title>
+    <style>
+      ul {
+        display: flex;
+        list-style: none;
+      }
+      li::after {
+        content: "/";
+        margin-left: 8px;
+      }
+      li:last-child::after {
+        content: "";
+      }
+      li:first-child:before {
+        content: "";
+      }
+      #place-holder::placeholder {
+        color: red;
+      }
+      p::selection {
+        background-color: green;
+      }
+      :root {
+        font-family: "Times New Roman";
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <dl>
+        <dt>User Name:</dt>
+        <dd>
+          <input
+            type="text"
+            name="text"
+            id="place-holder"
+            placeholder="provide name"
+          />
+        </dd>
+      </dl>
+    </div>
+    <ul>
+      <li>Home</li>
+      <li>Electronics</li>
+      <li>Mobile</li>
+      <li>Apple</li>
+      <li>APPL1345</li>
+    </ul>
+
+    <p>
+      In my role as a Java Full Stack Developer at Citizens Bank, I worked on a
+      critical project to develop an Online Loan Application System. The goal
+      was to modernize the bank's loan application process, which was previously
+      manual, time-consuming, and prone to errors. I was involved in the
+      end-to-end development of the system, starting from requirement gathering
+      to deployment. On the frontend, I used Angular to create a responsive and
+      user-friendly interface that allowed customers to easily fill out loan
+      application forms with real-time validations. For the backend, I developed
+      RESTful APIs using Spring Boot to handle loan submissions, credit score
+      checks, and eligibility calculations. I also designed and optimized the
+      MySQL database to store customer and loan-related data securely. I worked
+      with Oracle and MongoDB, optimizing complex queries and implementing
+      stored procedures to enhance transaction efficiency, I implemented OAuth2
+      and JWT for secure authentication and authorization, and I used Docker and
+      AWS for deployment. application was deployed on AWS Cloud, utilizing
+      services like EKS, S3, and Lambda, while following CI/CD pipelines using
+      Jenkins and Docker/Kubernetes for seamless deployment. One of the biggest
+      challenges was integrating the new system with the bank's legacy systems
+      for credit score verification, which I achieved by building efficient
+      APIs. Additionally, I wrote unit tests using JUnit and Mockito and
+      performed end-to-end testing with Selenium to ensure the application was
+      bug-free Additionally, I integrated Kafka for event-driven processing and
+      Redis for catching frequently accessed data, reducing response times.
+    </p>
+  </body>
+</html>
