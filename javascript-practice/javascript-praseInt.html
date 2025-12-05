@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the parseInt()</title>
+    <script>
+      function btnclick() {
+        var age = document.getElementById("Age").value
+        document.getElementById("btnid").innerHTML = (parseInt(age) + 1)
+      }
+    </script>
+  </head>
+  <body>
+    Age:
+    <input type="number" id="Age" min="10" max="35" />
+    <button onclick="btnclick()">Caluclate</button>
+    <span id="btnid"></span>
+  </body>
+</html>

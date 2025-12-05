@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with the JavaScript StartWith</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    
+    <script>
+        function VerifyCard(){
+            var txtCard = document.getElementById("input").value; 
+            var txtpic = document.getElementById("pic");
+            if(txtCard.startsWith("444")){
+                txtpic.src = "../Public/Images/card1.png"
+            }
+            else if(txtCard.startsWith("555")){
+                txtpic.src = "../Public/Images/card2.png"
+            }
+            else 
+            txtpic.src = "";
+            txtpic.alt ="image";
+        }
+    function VerifyEmail(){
+        var validEmail = document.getElementById("email").value;
+        var errorMail = document.getElementById("error");
+        if(validEmail.endsWith("gmail.com")){
+            validEmail.innerHtml = "";
+        }
+        else{
+            // errorMail.innerHTML = "Provide @gmail.com only".fontcolor('red');
+            errorMail.innerHTML = "please eneter a valid gmail account";
+            errorMail.className = "text-danger";
+        }
+    }
+    </script>
+
+</head>
+<body class="container-fluid">
+    <h2>Verify Card</h2>
+    <div class="input-group">
+        <input type="text" onKeyup="VerifyCard()" class="form-control" id="input">
+        <span class="input-group-text">
+            <img width="80" height="50" id="pic">
+        </span>
+    </div>
+    <h2>Verify Gmail</h2>
+    <div class="input-group">
+        <input type="email" onblur="VerifyEmail()" class="form-control" id="email">
+        
+    </div>
+    <div id="error"></div>
+</body>
+</html>

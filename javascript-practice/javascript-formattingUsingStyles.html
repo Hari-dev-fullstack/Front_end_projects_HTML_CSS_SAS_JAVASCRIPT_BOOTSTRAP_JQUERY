@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Formatting Method</title>
+    <script>
+        function verifyClick(){
+            var usrName = document.getElementById("userName").value;
+            var usrError = document.getElementById("userError");
+            if(usrName==""){
+                usrError.innerHTML = "Name Required";
+                usrError.style.color = "red";
+                usrError.style.fontStyle = "italic";
+            } 
+        }
+        function clrClick(){
+            var usrName = document.getElementById("userName").value;
+            var usrError = document.getElementById("userError");
+            if(usrName!=""){
+                usrError.innerHTML = "User Verified";
+                usrError.style.color = "green";
+                usrError.style.fontWeight = "bold";
+                usrError.style.fontStyle = "italic";
+            }
+        }
+        function cpitalWords(){
+            var ipvalue = document.getElementById("inputValue").value;
+            document.getElementById("inputValue").value = ipvalue.toUpperCase();
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>UserName</dt>
+        <dd><Input onblur="clrClick()" type="text" id="userName"></Input></dd>
+        <dd id="userError"></dd>
+    </dl>
+    <Button onclick="verifyClick()">Register</Button><br>
+    <dl><dt> NameUser
+        <dd><input onkeyup="cpitalWords()" type="text" id="inputValue" placeholder="Block Letters only"></dd><br>
+        
+    </dt></dl>
+
+</body>
+</html>

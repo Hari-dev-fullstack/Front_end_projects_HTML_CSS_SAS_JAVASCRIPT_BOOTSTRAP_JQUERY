@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Working with array</title>
+    <style>
+        .container{
+            display: flex;
+        }
+        .box{
+            margin-top: 20px;
+            margin-right : 30px;
+           
+        }
+        #btn{
+            margin-top: 20px;
+        }
+        ul{
+            list-style: none;
+            height:50px;
+            border:1px solid black;
+            padding: 10px;
+            overflow: auto;
+            margin-right:30px;
+        }
+
+    </style>
+    <script>
+        var values = ["ALL","Electronics","Footware","Fashion","Mechanical materails"];
+        // values.push("Automobile");
+        // values.unshift("Medical"); 
+        // values.splice(1,0,"Cricket")
+
+        function loadCategories(){
+            document.querySelector("ol").innerHTML = "";
+        
+        document.querySelector("tbody").innerHTML = "";
+        
+        document.querySelector("ul").innerHTML = "";
+        
+        document.querySelector("nav").innerHTML = "";
+        
+        document.querySelector("select").innerHTML = "";
+            for(var item of values){
+                var li = document.createElement("li");
+                li.innerHTML = item;
+                document.querySelector("ol").appendChild(li);
+
+                var option = document.createElement("option");
+                option.text = item;
+                option.value = item;
+                document.querySelector("select").appendChild(option);
+
+                var tr = document.createElement("tr");
+                var td = document.createElement("td");
+                td.innerHTML = item;
+                tr.appendChild(td);
+                document.querySelector("tbody").appendChild(tr);
+
+                var checkli = document.createElement("li");
+                checkli.innerHTML = `<input type="checkbox"> ${item}`;
+                document.querySelector("ul").appendChild(checkli);
+
+                var button = document.createElement("div");
+                button.innerHTML = `<button style="width:200px; margin-top:20px">${item}</button>`;
+                document.querySelector("nav").appendChild(button);
+            }
+        }
+        function BodyLoad(){
+           loadCategories();
+        }
+        function AddClick(){
+            var inputValue = document.getElementById("textInfo").value;
+            var index1 = values.indexOf(inputValue);
+            
+            if(values.indexOf(inputValue)==-1)
+            {
+            values.push(inputValue);
+            var flag = alert(`Are you sure you want to insert the data : ${inputValue}`);
+            loadCategories();
+            document.getElementById("textInfo").value = "";
+            }else{
+                alert(`${inputValue} exists`);
+            }
+        }
+        function RemoveClick(){
+            var removeItem = document.querySelector("select").value;
+            var index = values.indexOf(removeItem);
+            var flag  = confirm(`Are you sure? You want to delete : ${removeItem}`);
+            if(flag==true){
+                values.splice(index,1); 
+                loadCategories();
+            }
+        }
+    </script>
+
+</head>
+
+<body onload="BodyLoad()">
+<div class="container">
+    <div style="margin-top:20px; margin-right:30px">
+        New Category :
+        <input type="text" id="textInfo">
+        <button onclick="AddClick()">Add</button>
+    </div>
+    <div class="box">
+        <h3>Categories</h3>
+        <ol>
+            
+        </ol>
+    </div>
+    <div class="box">
+        <h3>Select Categories</h3>
+        <select>
+            
+        </select>
+        <div id="btn">
+            <button onclick="RemoveClick()">Remove</button>
+        </div>
+    </div>
+    <div class="box">
+        <h3>Table Categories</h3>
+        <table border="1" width="200">
+        <thead>
+            <tr>
+                <th>Select Category</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    </div>
+    <div>
+        <h3>Check Box Categories</h3>
+        <ul>
+
+        </ul>
+    </div>
+    <div>
+        <h3>Nav Buttons</h3>
+        <nav>
+            
+        </nav>
+    </div>
+</div>
+</body>
+</html>

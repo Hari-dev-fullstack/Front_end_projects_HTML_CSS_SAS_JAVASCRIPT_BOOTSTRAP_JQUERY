@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Display the form based on id</title>
+    <script>
+      function bodyLoad() {
+        document.getElementById("pic").src = "../public/Images/image1.jpg"
+        document.getElementById("btnRgstr").value = "Register"
+        document.getElementById("btnlgn").value = "Login"
+      }
+    </script>
+  </head>
+  <body onload="bodyLoad()">
+    <div>
+      <img width="200" height="200" name="pic" id="pic" />
+    </div>
+    <div>
+      <form name="FrmRgstr">
+        <h3>Register</h3>
+        <input type="text" />
+        <input type="button" id="btnRgstr" name="btnRgstr" />
+      </form>
+    </div>
+    <div>
+      <form>
+        <h3>Login</h3>
+        <input type="text" />
+        <input type="button" id="btnlgn" name="btnRgstr" />
+      </form>
+    </div>
+  </body>
+</html>

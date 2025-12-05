@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the bootstrap Accordian</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <h3 class="d-flex justify-content-center align-items-center">
+      Frequently Asked Questions
+    </h3>
+    <div class="accordion" id="faqs">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <a class="btn btn-dark w-100" href="#q1" data-bs-toggle="collapse"
+            >What is netflix?</a
+          >
+        </div>
+        <div
+          class="accordion-body collapse accordion-collapse"
+          data-bs-parent="#faqs"
+          id="q1"
+        >
+          <p>
+            To register for this promotion, you will need to provide your
+            Southwest Rapid Rewards® account number at the time of registration.
+            If you do not have a Rapid Rewards account number, you may register
+            for an account by going online to Southwest.com/rapid rewards to
+            become a Member. Rapid Rewards accounts are free.
+          </p>
+          <p>
+            Member must register for this promotion, book one qualifying round
+            trip or two qualifying one-way Southwest flights during the
+            Promotion Period for travel during the Travel Period, and fly during
+            the Travel Period. Registration must be completed prior to booking
+            and commencement of travel. Valid on new qualifying flights booked
+            during the Promotion Period for travel during the Travel Period and
+            flown within the Travel Period.
+          </p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <!--  class="accordion-button" -->
+          <a href="#q2" class="btn btn-dark w-100" data-bs-toggle="collapse"
+            >Why we use the Netflix?</a
+          >
+        </div>
+        <div
+          class="accordion-body collapse accordion-collapse"
+          id="q2"
+          data-bs-parent="#faqs"
+        >
+          <p>
+            To register for this promotion, you will need to provide your
+            Southwest Rapid Rewards® account number at the time of registration.
+            If you do not have a Rapid Rewards account number, you may register
+            for an account by going online to Southwest.com/rapidrewards to
+            become a Member. Rapid Rewards accounts are free.
+          </p>
+          <p>
+            Member must register for this promotion, book one qualifying round
+            trip or two qualifying one-way Southwest flights during the
+            Promotion Period for travel during the Travel Period, and fly during
+            the Travel Period. Registration must be completed prior to booking
+            and commencement of travel. Valid on new qualifying flights booked
+            during the Promotion Period for travel during the Travel Period and
+            flown within the Travel Period.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

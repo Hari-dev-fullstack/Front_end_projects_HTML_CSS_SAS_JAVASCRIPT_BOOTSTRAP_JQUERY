@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the prompt</title>
+    <script>
+      function linkClick() {
+        foldername = prompt("Enter Your Folder Name", "Srihari_Bellamkonda")
+        document.write("Folder Created : " + foldername)
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <div>
+      <button onclick="linkClick()" class="mt-4 btn btn-link">
+        Create New Folder
+      </button>
+    </div>
+  </body>
+</html>

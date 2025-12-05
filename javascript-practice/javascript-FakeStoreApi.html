@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work with the Fake Store API</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script>
+        function Loadproducts(){
+            fetch("https://fakestoreapi.com/products")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                for(var item of data){
+                    var div = document.createElement("div");
+                    div.className = "card m-2 p-2";
+                    div.style.width = "200px";
+                    div.innerHTML = `
+                    <img src="${item.image}" height="150" class="card-img-top">
+                    <div class="card-header" style="height:180px">
+                        <p>${item.title}</p>
+                    </div>
+                    <div class="card-body">
+                        <dl>
+                            <dt>Price</dt>
+                            <dd>${item.price}</dd>
+                            <dd>
+                                <span class="bi bi-star-fill text-success"></span>
+                                ${item.rating.rate} [${item.rating.count}]
+                            </dd>
+                        </dl>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-danger w-100">
+                            <span class="bi bi-cart4"></span> Add To Cart
+                        </button>
+                    </div>`;
+                    document.getElementById("catalog").appendChild(div);
+                }
+            })
+            .catch(function(error){
+                console.error("Error fetching products:", error);
+            });
+        }
+
+        function LoadCategories() {
+            fetch("https://fakestoreapi.com/products/categories/")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                console.log("Categories received:", data); // Debugging log
+                data.unshift("All"); // Add "All" category
+                let categoryList = document.getElementById("categoryList");
+                categoryList.innerHTML = ""; // Clear old categories
+
+                for (var item of data) {
+                    var option = document.createElement("option");
+                    option.text = item.toUpperCase();
+                    option.value = item;
+                    categoryList.appendChild(option);
+                }
+            })
+            .catch(function(error){
+                console.error("Error fetching categories:", error);
+            });
+        }
+
+        function bodyload(){
+            Loadproducts();
+            LoadCategories();
+        }
+    </script>
+</head>
+<body onload="bodyload()" class="container-fluid">
+    <header class="bg-danger p-2 text-white text-center">
+        <h2>Fake Store API</h2>
+    </header>
+    
+    <div class="row">
+        <div class="col-2">
+            <label>Select Category</label>
+            <div>
+                <select id="categoryList" class="form-select"></select>
+            </div>
+        </div>
+        <div class="col-8">
+            <div class="d-flex flex-wrap overflow-auto" style="height:500px" id="catalog"></div>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-danger w-100"> [   ] Your Cart Items</button>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work with the fake store API</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script>
+        function Loadproducts(){
+            fetch("http://fakestoreapi.com/products")
+            .then(function(reverse){
+                return reverse.json();
+            })
+            .then(function(data){
+                for(var item of data){
+                    var div = document.createElement("div");
+                    div.className = "card m-2 p-2";
+                    div.style.width = "200px";
+                    div.innerHTML = `
+                    <img src = ${item.image} height="150" class="card-img-top">
+                    <div class="card-header" style="height:180px">
+                    <p>${item.title}</p>
+                    </div>
+                    <div class="card-body">
+                        <dl>
+                            <dt>Price</dt>
+                                <dd>${item.price}</dd> 
+                                <dd>
+                                    <span class="bi bi-star-fill text-success"></span>${item.rating.rate}[${item.rating.count}]
+                                    </dd>
+                                </dl>
+                            
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-danger w-100">
+                                <span class="bi bi-cart4"></span> Add To Cart
+                                </button>
+                            </div>
+                    `;
+                    document.getElementById("catalog").appendChild(div);
+                }
+            })
+        }
+        function LoadCategories(){
+            fetch("http://fakestoreapi.com/products/categories/")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                data.unshift("All");
+                for(var item of data)
+                {
+                    var option = document.createElement("option");
+                    option.text = item.toUpperCase();
+                    option.value = item;
+
+                    document.getElementById("categoryList").appendChild(option)
+                }
+            })
+        }
+        function bodyload(){
+            Loadproducts();
+            LoadCategories();
+        }
+    </script>
+</head>
+<body onload="bodyload()" class="container-fluid">
+    <header class="bg-danger p-2 text-white text-center"><h2>Fake Store API</h2></header>
+  
+        <div class="row">
+            <div class="col-2">
+                 <label>Select Category</label>
+                 <div>
+                    <select id="categoryList" class="form-select">
+
+                    </select>
+                 </div>
+            </div>
+            <div class="col-8">
+                <div class="d-flex flex-wrap overflow-auto" style="height:500px" id="catalog"> 
+            </div>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-danger w-100"> [   ] Your Cart Items</button>
+        </div>
+
+</body>
+</html> -->

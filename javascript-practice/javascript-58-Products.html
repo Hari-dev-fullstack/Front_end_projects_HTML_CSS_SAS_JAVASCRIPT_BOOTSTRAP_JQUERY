@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        var products = [];
+        function LoadProducts(){
+            document.querySelector("tbody").innerHTML = "";
+            for(var item of products)
+            {
+                var tr = document.createElement("tr");
+                var tdName = document.createElement("td");
+                var tdPrice = document.createElement("td");
+                var tdCity  = document.createElement("td");
+                var tdetails = document.createElement("td");
+                var tdelete  = document.createElement("td");
+
+                tdName.innerHTML = item.Name;
+                tdPrice.innerHTML = item.Price;
+                tdCity.innerHTML = item.City;
+                tdetails.innerHTML = ` <button onclick="infoClick()"; class="btn btn-info"><span class="bi bi-eye"></span></button>`;
+                tdelete.innerHTML  = ` <button class="btn btn-danger"><span class="bi bi-trash"></span></button>`;
+
+                tr.appendChild(tdName);
+                tr.appendChild(tdPrice);
+                tr.appendChild(tdCity);
+                tr.appendChild(tdetails);
+                tr.appendChild(tdelete);
+                document.querySelector("tbody").appendChild(tr);
+
+            }
+        }
+        function bodyload(){
+            LoadProducts()
+        }
+        function addclick() {
+        let product = {
+            "Name": document.getElementById("txtinput").value,
+            "Price": document.getElementById("txtprice").value,
+            "City": document.getElementById("lstcities").value,
+        };
+        products.push(product);
+        LoadProducts();
+
+        document.getElementById("txtinput").value = "";
+        document.getElementById("txtprice").value = "";
+    }
+    function infoClick(){
+        
+    }
+    </script>
+</head>
+<body onload="bodyload()" class="container-fluid">
+    <div class="row">
+    <div class="col-3">
+        <dl>
+            <dt> Name</dt>
+                <dd>               
+                    <input type="text" id="txtinput" class="form-control">
+                </dd>
+                <dd>
+                    <dt>Price</dt>
+                    <input type="text" id="txtprice" class="form-control">
+                </dd>
+                <dd>
+                    <dt>Shipped To</dt>
+                    <select id="lstcities" class="form-select">
+                        <option value="Concord">Concord</option>
+                        <option value="Charlotte">Charlotte</option>
+                    </select> 
+                </dd>
+        </dl>
+        <button onclick="addclick()" class="btn btn-primary w-100">Add Product</button>
+    </div>
+    <div class="col-9">
+        <h3>Products List</h3>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Shipped To</th>
+                <th colspan="2">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

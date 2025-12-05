@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the bootstrap background color and text color</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <div class="container-fluid mt-4 p-4 border border-4 w-25">
+      <h2>Register</h2>
+      <dl>
+        <dt>User Name</dt>
+        <dd>
+          <input type="text" />
+          <div class="text-danger">Name Required</div>
+        </dd>
+        <dt>Password</dt>
+        <dd class="text-warning">
+          <input type="password" />
+          <div class="bi bi-exclamation-triangle-fill">Warning - Caps ON</div>
+        </dd>
+      </dl>
+    </div>
+    <div
+      class="container-fluid mt-4 border border-black text-white text-center p-4 bg-danger"
+    >
+      <h2>Delete Record</h2>
+      <p>Record will be deleted Permanently</p>
+      <a href="#" class="text-white">help?</a>
+    </div>
+    <div
+      class="container-fluid p-4 mt-4 border text-white text-center border-black bg-success"
+    >
+      <h2>Record Insterted</h2>
+      <p>Record Inserted Successfully</p>
+      <a href="#" class="text-white">Help?</a>
+    </div>
+
+    <div
+      class="container-fluid p-4 mt-4 border border-black text-dark text-center bg-warning"
+    >
+      <h2>Are You Sure?</h2>
+      <p>You want to modify</p>
+      <a href="#" class="text-danger">Help?</a>
+    </div>
+  </body>
+</html>

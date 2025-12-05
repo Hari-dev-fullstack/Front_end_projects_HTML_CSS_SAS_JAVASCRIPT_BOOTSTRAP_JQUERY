@@ -1,0 +1,8 @@
+@use "variables";
+button{
+border: variables.$border;
+background-color:tomato;
+color:white;
+padding:3px;
+font-size:19px;
+}

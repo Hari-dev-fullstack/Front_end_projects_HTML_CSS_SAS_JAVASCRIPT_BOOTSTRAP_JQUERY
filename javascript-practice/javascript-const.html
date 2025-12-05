@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the const</title>
+    <script>
+      "use strict"
+      function f1() {
+        var name = "TV"
+        //const price = 564.00; // this is the const initialization
+        //price = 664.99; we can't assign the const value it's invalid
+        const price = prompt("Enter Price") // at the time of loading we can change the const value
+        document.write("Name is : " + name + "</br>" + "price is : " + price)
+      }
+      f1()
+    </script>
+  </head>
+  <body></body>
+</html>

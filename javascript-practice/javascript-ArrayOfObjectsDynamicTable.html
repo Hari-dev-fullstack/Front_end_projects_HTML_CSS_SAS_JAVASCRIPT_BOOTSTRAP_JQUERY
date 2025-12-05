@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with display the dynamic table data using array of objects</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script>
+        function BodyLoad(){
+            fetch("../Data/products.json")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+               for (var item of data){
+                    var tr = document.createElement("tr");
+                    var tdName = document.createElement("td");
+                    var tdPrice = document.createElement("td");
+                    var tdPhoto = document.createElement("td");
+
+                    tdName.innerHTML = item.Name;
+                    tdPrice.innerHTML = item.price;
+
+                    var img = document.createElement("img");
+                    img.height = "100";
+                    img.width ="100";
+                    img.src = item.photo;
+
+                    tdPhoto.appendChild(img);
+                    tr.appendChild(tdName);
+                    tr.appendChild(tdPrice);
+                    tr.appendChild(tdPhoto);  
+                    
+                    document.querySelector("tbody").appendChild(tr);
+               }
+            })
+        }
+    </script>
+</head>
+<body onload="BodyLoad()"; class="container-fluid">
+    <h2>Product Details</h2>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Photo</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+    </table>
+</body>
+</html>

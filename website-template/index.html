@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the bootstrap</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+    <style>
+      footer {
+        /* border: 2px solid black; */
+        padding: 20px;
+        background-color: slategray;
+        /* font-size: larger; */
+        /* font-weight: bold; */
+        display: grid;
+        grid-template-columns: 3fr 3fr 3fr 3fr;
+        background-color: slategray;
+        color: black;
+        /* font-family: arial; */
+      }
+      section {
+        height: 400px;
+      }
+      iframe {
+        width: 200%;
+        height: 300px;
+      }
+    </style>
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <header class="mt-1">
+      <div class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+          <button
+            data-bs-target="#menu"
+            data-bs-toggle="collapse"
+            class="navbar-toggler"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <h2 class="navbar-brand">Amazon</h2>
+          <div class="navbar-collapse collapse" id="menu">
+            <ul class="navbar-nav nav">
+              <li class="nav-item">
+                <a target="framebody" href="home.html" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  target="framebody"
+                  target="framebody"
+                  href="electronics.html"
+                  class="nav-link"
+                  >Electronics</a
+                >
+              </li>
+              <li class="nav-item">
+                <a target="framebody" href="footware.html" class="nav-link"
+                  >Footware</a
+                >
+              </li>
+              <li class="nav-item">
+                <a target="framebody" href="fashion.html" class="nav-link"
+                  >Fashion</a
+                >
+              </li>
+              <li class="nav-item">
+                <div class="dropdown">
+                  <button
+                    data-bs-toggle="dropdown"
+                    class="dropdown-toggle btn btn-dark"
+                  >
+                    Select Category
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-dark">
+                    <div class="dropdown-item">
+                      <a target="framebody" href="home.html"
+                        ><span class="dropdown-item-text">home</span></a
+                      >
+                      <a target="framebody" href="electronics.html"
+                        ><span class="dropdown-item-text">Electronics</span></a
+                      >
+                      <a target="framebody" href="fashion.html"
+                        ><span class="dropdown-item-text">fashion</span></a
+                      >
+                      <a target="framebody" href="footware.html"
+                        ><span class="dropdown-item-text">footware</span></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="container-fluid">
+      <div
+        class="carousel carousel-fade carousel-dark"
+        id="banner"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="3000">
+            <img
+              src="../Public/Images/slide1.png"
+              alt="slide1"
+              class="w-100 d-block"
+            />
+          </div>
+          <div class="carousel-item" data-bs-interval="1000">
+            <img
+              src="../Public/Images/slide2.png"
+              alt="slide2"
+              class="w-100 d-block"
+            />
+          </div>
+          <div class="carousel-item" data-bs-interval="5000">
+            <img
+              src="../Public/Images/slide3.png"
+              alt="slide3"
+              class="w-100 d-block"
+            />
+          </div>
+        </div>
+        <div>
+          <button
+            data-bs-target="#banner"
+            data-bs-slide="prev"
+            class="carousel-control-prev"
+          >
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button
+            data-bs-target="#banner"
+            data-bs-slide="next"
+            class="carousel-control-next"
+          >
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+        <div class="carousel-indicators">
+          <button
+            class="active"
+            data-bs-slide-to="0"
+            data-bs-target="#banner"
+          ></button>
+          <button data-bs-slide-to="1" data-bs-target="#banner"></button
+          ><button data-bs-slide-to="2" data-bs-target="#banner"></button>
+        </div>
+      </div>
+    </div>
+    <section>
+      <iframe src="home.html" name="framebody"></iframe>
+    </section>
+    <footer>
+      <div>
+        <h4>Get To Know Us</h4>
+        <ul class="list-unstyled">
+          <li>About Amazon</li>
+          <li>Careers</li>
+          <li>Press Releases</li>
+          <li>Amazon Science</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect With Us</h4>
+        <ul class="list-unstyled">
+          <li>Facebook</li>
+          <li>Twitter</li>
+          <li>Instagram</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Make Money With Us</h4>
+        <ul class="list-unstyled">
+          <li>Sell on Amazon</li>
+          <li>Sell under Amazon Accelerator</li>
+          <li>Protect and Build Your Brand</li>
+          <li>Amazon Global Selling</li>
+          <li>Supply to Amazon</li>
+          <li>Become an Affiliate</li>
+          <li>Fulfilment by Amazon</li>
+          <li>Advertise Your Products</li>
+          <li>Amazon Pay on Merchants</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Let Us Help You</h4>
+        <ul class="list-unstyled">
+          <li>Your Account</li>
+          <li>Returns Centre</li>
+          <li>Recalls and Product Safety Alerts</li>
+          <li>100% Purchase Protection</li>
+          <li>Amazon App Download</li>
+          <li>Help</li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the form input elements</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+    <style>
+      dd,
+      dt {
+        margin-bottom: 20px;
+      }
+      dd {
+        background-color: lightgreen;
+      }
+      dt {
+        background-color: lightcyan;
+      }
+    </style>
+    <script>
+      function registerClick() {
+        document.getElementById("DetailsContainer").style.display = "block"
+        document.getElementById("lblName").innerHTML =
+          document.getElementById("ProductName").value
+        document.getElementById("lblPrice").innerHTML =
+          document.getElementById("ProductPrice").value
+        document.getElementById("lblShipped").innerHTML =
+          document.getElementById("ProductCity").value
+        document.getElementById("lblStock").innerHTML =
+          document.getElementById("ProductStock").value
+        statusCheckBox = document.getElementById("ProductStock")
+        statusMsg = ""
+        if (statusCheckBox.checked) {
+          statusMsg = "Available"
+        } else {
+          statusMsg = "Out Of Stock"
+        }
+        document.getElementById("lblStock").innerHTML = statusMsg
+      }
+      function btnRegClick() {
+        document.getElementById("btnRegister").innerHTML = "Update"
+      }
+    </script>
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <div class="mt-2">
+      <h3>Register The Products</h3>
+      <button
+        class="btn btn-primary"
+        data-bs-target="#rgid"
+        data-bs-toggle="modal"
+      >
+        Register Product
+      </button>
+      <div class="modal fade" id="rgid">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <!-- <form> -->
+              <h3>Regsiter New Product</h3>
+              <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-2">
+                <label class="form-label">Name</label>
+                <div>
+                  <input type="text" id="ProductName" class="form-control" />
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Price</label>
+                <div>
+                  <input type="text" id="ProductPrice" class="form-control" />
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Shipped to</label>
+                <div>
+                  <select class="form-select" id="ProductCity">
+                    <option>Hyderabd</option>
+                    <option>Delhi</option>
+                    <option>Banglore</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Stock</label>
+                <div class="form-switch">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="ProductStock"
+                  /><span> Available</span>
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Upload Photo</label>
+                <div>
+                  <input type="File" id="#ProductPhoto" />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                onclick="registerClick()"
+                data-bs-dismiss="modal"
+                class="btn btn-primary"
+                id="btnRegister"
+              >
+                Register
+              </button>
+              <button
+                onclick="cancelClick()"
+                data-bs-dismiss="modal"
+                class="btn btn-danger"
+              >
+                Cancel
+              </button>
+            </div>
+
+            <!-- </form> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3" style="display: none" id="DetailsContainer">
+      <h2>Product Details</h2>
+      <dl class="row w-25">
+        <dt class="col-3">Name</dt>
+        <dd class="col-9" id="lblName"></dd>
+        <dt class="col-3">Price</dt>
+        <dd class="col-9" id="lblPrice"></dd>
+        <dt class="col-3">Shipped To</dt>
+        <dd class="col-9" id="lblShipped"></dd>
+        <dt class="col-3">Stock</dt>
+        <dd class="col-9" id="lblStock"></dd>
+      </dl>
+      <button
+        onclick="btnRegClick()"
+        class="btn btn-link"
+        data-bs-target="#rgid"
+        data-bs-toggle="modal"
+      >
+        Edit List
+      </button>
+    </div>
+  </body>
+</html>

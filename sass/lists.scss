@@ -1,0 +1,10 @@
+@use "variables";
+ol, ul{
+    list-style: none;
+}
+li{
+    display: inline;
+    border: variables.$border;
+    padding: variables.$padding;
+    background-color:yellow;
+}

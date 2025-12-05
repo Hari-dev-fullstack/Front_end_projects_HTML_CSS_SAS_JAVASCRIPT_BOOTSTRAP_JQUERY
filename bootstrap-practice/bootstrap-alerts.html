@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the bootstrap alerts</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <h1>Alerts</h1>
+    <div class="alert alert-danger alert-dismissible">
+      <h2 class="alert-title">Deleted Record</h2>
+      <button data-bs-dismiss="alert" class="btn-close"></button>
+      <p class="alert-subtitle">Record Will be Deleted Permanently</p>
+      <a class="alert-link" her="#">help?</a>
+      <button data-bs-dismiss="alert" class="bg-danger text-white">ok</button>
+    </div>
+
+    <div class="alert alert-success alert-dismissible">
+      <h2 class="alert-title">Record Inserted</h2>
+      <button data-bs-dismiss="alert" class="btn-close"></button>
+      <p class="alert-subtitle">Record Inserted Successfully</p>
+      <a class="alert-link" her="#">help?</a>
+      <button data-bs-dismiss="alert" class="bg-success text-white">ok</button>
+    </div>
+  </body>
+</html>

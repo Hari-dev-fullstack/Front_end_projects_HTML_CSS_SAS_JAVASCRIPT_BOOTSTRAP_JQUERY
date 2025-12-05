@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping || Fake Store</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        function loadCategories(){
+            fetch("https://fakestoreapi.com/products/categories")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                data.unshift("all");
+                for(var item of data) 
+                {
+                    var option = document.createElement("option");
+                    option.text = item.toUpperCase();
+                    option.value = item;
+
+                    document.getElementById("lstcategories").appendChild(option);
+                }
+            })
+        }
+        function loadproducts(url){
+            document.getElementById("catalog").innerHTML = "";
+            fetch(url)
+            .then(function(response){
+                return response.json()
+            })
+            .then(function(data){
+                for(var item of data)
+                {
+                    var div = document.createElement("div");
+                    div.className = "card m-2 p-2"
+                    div.style.width = "300px";
+                    div.innerHTML = `
+                    <img src=${item.image} height="150" class="card-img-top">
+                    <div class="card-header" style="height:170px">
+                        <p>${item.title}</p>
+                    </div>
+                    <div class="card-body">
+                    <h3>${item.price}</h3>
+                    <div class="card-footer">
+                        <button onclick="GetcartClick(${item.id})" class="btn btn-danger w-100"><span class="bi bi-cart4"></span>Add to Cart</button>
+                    </div>
+                    `;
+                    document.getElementById("catalog").appendChild(div);
+                }
+            })
+        }
+
+        function bodyload(){
+            loadCategories();
+            loadproducts("https://fakestoreapi.com/products");
+            GetCartItemsCount();
+            showcart();
+        }
+        function categorychange(){
+            var categoryName = document.getElementById("lstcategories").value;
+            if (categoryName =="all"){
+                loadproducts("https://fakestoreapi.com/products");
+            } 
+            else
+            {
+            loadproducts(`https://fakestoreapi.com/products/category/${categoryName}`);
+            }
+        }
+        var cartItems = [];
+        function GetCartItemsCount(){
+            document.getElementById("lblcount").innerHTML = cartItems.length;
+        }
+        function GetcartClick(id){
+            fetch(`https://fakestoreapi.com/products/${id}`)
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                cartItems.push(data);
+                GetCartItemsCount();
+            })
+        }
+        function showcart(){
+            document.querySelector("tbody").innerHTML = "";
+            for(var item of cartItems){
+                var tr = document.createElement("tr");
+                var tdTitle = document.createElement("td");
+                var tdPrice = document.createElement("td");
+                var tdPhoto = document.createElement("td");
+                var tdRemove = document.createElement("td");
+                
+                tdTitle.innerHTML = item.title;
+                tdPrice.innerHTML = item.price;
+
+                var img = document.createElement("img");
+                img.height = "50";
+                img.width  = "50";
+                img.src = item.image;
+
+                tdPhoto.appendChild(img);
+                
+                tdRemove.innerHTML = `
+                <button class="btn btn-outline-danger">
+                    <span class="bi bi-trash2-fill"></span>
+                </button>
+                `;
+
+                tr.appendChild(tdTitle);
+                
+                tr.appendChild(tdPrice);
+                
+                tr.appendChild(tdPhoto);
+                tr.appendChild(tdRemove);
+
+                document.querySelector("tbody").appendChild(tr);
+            }
+        }
+    </script>
+</head> 
+<body class="container-fluid" onload="bodyload()">
+    <header class="bg-danger text-white text-center p-2">
+       <h1><span class="bi bi-cart3"></span>Fake Store Shopping</h1>
+    </header>
+    <section class="row">
+        <div class="col-3 mt-3">
+            <div>
+                <label class="form-label">Select Category</label>
+                <div>
+                    <select onchange="categorychange()" id="lstcategories" class="form-select"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-7">
+            <div id="catalog" class="d-flex flex-wrap overflow-auto" style="height:800px">
+
+            </div>
+        </div>
+        <div class="col-2">
+            <button onclick="showcart()" data-bs-target="#cart" data-bs-toggle="modal" class="btn btn-danger w-100"><span class="bi bi-cart4"></span>[<span id="lblcount"></span>] Your Cart Items</button>
+        </div>
+        <div class="modal fade" id="cart">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Your Cart Items</h3>
+                        <button data-bs-dismiss="modal" class="btn-close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Photo</th>
+                                    <th>
+                                        <span class="bi bi-trash-fill text-danger"></span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work with the javascript api</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script>
+        function LoadAPI(id){
+            fetch(`https://fakestoreapi.com/products/${id}`)
+                        
+            .then(function(response){
+                return response.json()
+            })
+            .then(function(product){
+                document.getElementById("title").innerHTML = product.title;
+                document.getElementById("image").src = product.image;
+                document.getElementById("price").innerHTML = product.price;
+                document.getElementById("rating").innerHTML.appendChild(rating) = product.rating;
+                document.getElementById("description").innerHTML = product.description;
+                document.getElementById("category").innerHTML = product.category;
+            })
+        }
+        function BodyLoad(){
+            LoadAPI(1);
+        }
+        var productid = 1;
+        function PreviousClick(){
+            productid++;
+            LoadAPI(productid);
+        }
+        function NextClick(){
+            productid--;
+            LoadAPI(productid);
+        }
+    </script> 
+</head>
+<body onload="BodyLoad()" class="container-fluid">
+    <div class="card mt-3 p-2" style="width:300px;">
+        <img id="image" height="170" class="card-img-top">
+        <div class="card-header" style="height:160px;">
+            <p id="title"></p>
+        </div>
+        <div class="card-body">
+            <p id="price"></p>
+            <p id="rating"></p>
+            <p id="description"></p>
+            <p id="category"></p>
+        </div>
+        <div class="card-footer">
+            <button onclick="PreviousClick()"><</button>
+            <button onclick="NextClick()">></button>
+        </div>
+    </div>
+</body>
+</html>

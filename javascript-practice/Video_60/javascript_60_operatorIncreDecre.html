@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work with the oprator increment and decrement</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+         var productId = 1;
+        //we need to get the single id that why this function will expecting the id
+        function loadProducts(id){
+            fetch(`https://fakestoreapi.com/products/${id}`)
+            //here will get the response from api with diffrenet fromat so we can convert to the json format bacuse js will undertsand js 
+            .then(function(response){ 
+                return response.json();
+            })
+            //that response will retrun as a data and it has all the response from the api from here we can access and display inside those tags
+            .then(function(data){
+                document.getElementById("pic").src = data.image;
+                document.getElementById("title").innerHTML = data.title;
+                document.getElementById("price").innerHTML = data.price;
+                document.getElementById("rating").innerHTML = data.rating.rate + " <span class='bi bi-star-fill text-success'></span>"
+            })
+        }
+        function bodyLoad(){
+            loadProducts(1);
+        }
+       
+        function nextClick(){
+            productId++; //productId = productId + 1; every time poductId added here 
+            loadProducts(productId); // that added product id we need to pass in loadproducts function and dislay on the web broweser
+        }
+        function preClick(){
+            productId--; //productId = productId - 1;
+            loadProducts(productId);
+        }
+        function startShow(){
+            productId++;
+            loadProducts(productId);
+        }
+        var show;
+        //here we are using the play function to display the information from json api file so we use this method so here i want display the 
+        //the data each 5 sec so i used the setintervals function and which accespt the 2 paramets one is function name and time interval
+        //so here i'm passing those values then it will diplsy the information each 5 sec and if i want pause this then it pasue the info
+        //so this setinterval load into the memory from there i need to access that info in one varibale and pause it so that i decalre a 
+        //global variable to access that info
+        function playClick(){
+          show = setInterval(startShow, 5000);
+          document.getElementById("status").innerHTML = "slide show - started";
+        }
+        function pauseClick(){
+            //it clear the interval
+            clearInterval(show);
+            document.getElementById("status").innerHTML = "slide show - stopped";
+        }
+    </script>
+</head>
+
+<!-- here we create the card which has a 3 contents header, body and footer  so we take some more things inside of it 
+ and adjust the card positions -->
+<body onload="bodyLoad()" class="container-fluid">
+    <!-- this below tag will provide the card in center position -->
+    <div class="d-flex justify-content-center align-items-center"> 
+        <div class="card  mt-4 p-4" style="width:300px">
+            <div class="card-header text-center">
+                <button onclick="playClick()" class="btn btn-danger">
+                    <span class="bi bi-play"></span>
+                </button>
+                <button onclick="pauseClick()" class="btn btn-danger">
+                    <span class="bi bi-pause"></span>
+                </button>
+                <p id="status"></p>
+            </div>
+            <img id="pic" height="200px" class="card-img-top mt-2">
+        <div id="title" class="card-header text-center" style="height:200px">
+             <p id="title"></p>
+        </div>
+        <div class="card-body">
+            <p id="price"></p>
+            <p id="rating"></p>
+        </div>
+        <div class="card-footer text-center">
+            <button onclick="preClick()" class="btn btn-danger" >
+                <span class="bi bi-chevron-bar-left"></span>
+            </button>
+            <button onclick="nextClick()" class="btn btn-danger">
+                <span class="bi bi-chevron-bar-right"></span>
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

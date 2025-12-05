@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with the logical OR Operator</title>
+    <script>
+        var data = [
+            {Name: "TV", Category: "Electronics"},
+            {Name: "Nike Casuals", Category: "Footwear"},
+            {Name: "Mobile", Category: "Electronics"},
+            {Name: "Backpack", Category: "Fashion"}
+        ]
+
+        var result = data.filter(function(item){
+            return item.Category == "Electronics" || item.Category == "Footwear" || item.Category == "Fashion";
+        });
+        for(var item of result){
+            document.write(item.Name + "<br>");
+        }
+    </script>
+
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with the javascript match</title>
+    <style>
+        fieldset{
+            width:300px
+        }
+    </style>
+    <script>
+      function VerifyPassword(){
+            var verifyinput = document.getElementById("password").value;
+            var regExpress = /(?=.*[A-Z])\w{4,15}/;
+            var msg  = document.getElementById("msg");
+    function SetMeter(min, max, value, low, high){
+            var meter = document.getElementById("StatusMeter");
+            meter.min = min;
+            meter.max = max;
+            meter.value = value;
+            meter.low = low;
+            meter.high = high;
+            }
+            if(verifyinput.match(regExpress)){
+                msg.innerHTML = "Strong Password";
+              
+                SetMeter(1,100,100,0,0);
+            }
+            else {
+               if(password.length<4){
+                msg.innerHTML = "poor Password";
+               
+                SetMeter(1,100,100,60,80);
+               }
+               else{
+               msg.innerHTML = "Weak Password";
+             
+               SetMeter(1,100,100,40,80);
+            }
+            }
+        }
+    </script>
+</head>
+<body>
+   <fieldset>
+    <legend>Verify Password</legend>
+    <div>
+        <input type="password" id="password" onkeyup="VerifyPassword
+        ()">
+    <div>
+        <meter id="StatusMeter" min="1" max="100"></meter>
+       </div>
+       <div id="msg"></div>
+    </div>
+   </fieldset> 
+
+</body>
+</html>

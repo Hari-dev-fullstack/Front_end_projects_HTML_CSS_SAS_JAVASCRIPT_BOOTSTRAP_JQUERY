@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Display the form based on getElementsByTagName</title>
+    <script>
+      function bodyLoad() {
+        x = document.getElementsByTagName("div")
+        alert("display thge no of div : " + x.length)
+
+        y = document.getElementsByTagName("Form")
+        alert("Display the number of forms : " + y.length)
+      }
+    </script>
+  </head>
+  <body onload="bodyLoad()">
+    <div>
+      <img width="200" height="200" name="pic" id="pic" />
+    </div>
+    <div>
+      <form name="FrmRgstr">
+        <h3>Register</h3>
+        <input type="text" />
+        <input type="button" id="btnRgstr" name="btnRgstr" />
+      </form>
+    </div>
+    <div>
+      <form name="frmlgn">
+        <h3>Login</h3>
+        <input type="text" />
+        <input type="button" id="btnlgn" name="btnRgstr" class="btn-lgn" />
+      </form>
+    </div>
+  </body>
+</html>

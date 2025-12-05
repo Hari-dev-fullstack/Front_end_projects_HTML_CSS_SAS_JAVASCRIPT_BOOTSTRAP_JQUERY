@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the custom confirm menthod</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <script>
+    function YesClick() {
+      alert("Record Deleted")
+    }
+    function NoClick() {
+      alert("You terminate the operation")
+    }
+  </script>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <div class="mt-2">
+      <h3>Using Delete button Detele the Record</h3>
+      <button
+        class="btn btn-danger"
+        data-bs-target="#modalbtn"
+        data-bs-toggle="modal"
+      >
+        Delete Record
+      </button>
+      <div class="modal fade" id="modalbtn">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Delete The Record</h3>
+              <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <p>Are you sure you want to delete the record?</p>
+            </div>
+            <div class="modal-footer">
+              <button
+                data-bs-dismiss="modal"
+                onclick="YesClick()"
+                class="btn btn-primary"
+              >
+                Yes
+              </button>
+              <button
+                data-bs-dismiss="modal"
+                onclick="NoClick()"
+                class="btn btn-danger"
+              >
+                No
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Display the form based on getElementsByName</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <script>
+      function bodyLoad() {
+        x = document.getElementsByName("pic")
+        alert("display the primary values : " + x.length)
+      }
+    </script>
+  </head>
+  <body class="container-fluid" onload="bodyLoad()">
+    <div>
+      <img width="200" height="200" name="pic" id="pic" />
+    </div>
+    <div>
+      <form name="FrmRgstr">
+        <h3>Register</h3>
+        <input type="text" />
+        <input type="button" id="btnRgstr" name="pic" class="btn btn-primary" />
+      </form>
+    </div>
+    <div>
+      <form name="frmlgn">
+        <h3>Login</h3>
+        <input type="text" />
+        <input
+          type="button"
+          id="btnlgn"
+          name="btnRgstr"
+          class="btn btn-primary"
+        />
+      </form>
+    </div>
+  </body>
+</html>

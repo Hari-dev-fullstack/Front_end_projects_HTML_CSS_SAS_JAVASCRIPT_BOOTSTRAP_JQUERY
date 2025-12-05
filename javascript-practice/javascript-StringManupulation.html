@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with the javascript string manipulation</title>
+    <script>
+        // var name = "Welcome to javaScript Tutorial";
+        // document.write(name.slice(2,10));
+        // document.write(name.substr(0));
+        function SentenceCase(String){
+            var firstChar = String.charAt(0);
+            var secondChar = String.substring(1);
+            var sentence = firstChar.toUpperCase() + secondChar.toLowerCase();
+            return sentence;
+        }
+        var message = "welCOME TO javaSCRIPT"
+        document.write(message + "<br>");
+        document.write(SentenceCase(message));
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

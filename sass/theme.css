@@ -1,0 +1,27 @@
+button {
+  border: 1px solid red;
+  background-color: tomato;
+  color: white;
+  padding: 3px;
+  font-size: 19px;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+li {
+  display: inline;
+  border: 1px solid red;
+  padding: 5px;
+  background-color: yellow;
+}
+
+body {
+  font-family: arial;
+  box-shadow: 2px 2px 2px black;
+  height: 200px;
+  padding: 5px;
+}
+
+/*# sourceMappingURL=theme.css.map */

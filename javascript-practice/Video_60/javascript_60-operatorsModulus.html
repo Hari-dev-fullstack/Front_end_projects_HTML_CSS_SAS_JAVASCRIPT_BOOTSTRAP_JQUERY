@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with modules operator</title>
+    <script>
+        function verifyEvenNumber(){
+           var n = parseInt(document.getElementById("txtEven").value);
+           var msg = document.getElementById("msg");
+           if(n%2==0){
+            msg.innerHTML = "";
+           }else {
+            msg.innerHTML = "Not an Even Number".fontcolor("red");
+           }
+        }
+    </script>
+</head>
+<body>
+    <fieldset>
+        <legend>Enter Even Number</legend>
+        <input onblur="verifyEvenNumber()" type="text" id="txtEven">
+        <div id="msg"></div>
+    </fieldset>
+</body>
+</html>

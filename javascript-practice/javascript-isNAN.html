@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with the isNAN Method</title>
+    <script>
+        function buttonClick(){
+            var age = document.getElementById("age").value;
+            var msg = document.getElementById("msg");
+            if(isNaN(age)){
+                msg.innerHTML = "Please provide the value";
+            } else {
+                msg.innerHTML = "Your age : " + age;
+            }
+        }
+    </script>
+</head>
+<body>
+    age:
+    <input type="text" id="age">
+    <button onclick="buttonClick()">Caluclate</button>
+    <span id="msg"></span>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the confirm operator</title>
+    <script>
+      function DeleteRecord() {
+        flag = confirm("you want to continue or cancel")
+        if (flag == true) {
+          alert("Record Deleted Successfully...")
+        } else {
+          alert(
+            "Record not delted because you terminate the opeartion by cliking on cancel button"
+          )
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h3>Click on delete button to delete record</h3>
+    <button onclick="DeleteRecord()">Delete</button>
+  </body>
+</html>

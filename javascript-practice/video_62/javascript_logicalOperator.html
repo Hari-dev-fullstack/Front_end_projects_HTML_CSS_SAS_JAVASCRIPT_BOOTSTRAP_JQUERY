@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login</title>
+  <script>
+    function loginClick() {
+      var username = document.getElementById("UserName").value;
+      var password = document.getElementById("Password").value;
+      var message = document.getElementById("msg");
+
+      fetch("/Data/user.json") // ✅ correct path
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          let found = false;
+          for (var user of data) {
+            if (user.UserName === username && user.Password === password) {
+              document.write("<h2>Login Success</h2>");
+              found = true;
+              break;
+            }
+          }
+          if (!found) {
+            message.innerHTML = "Login Failed: Invalid username or password";
+          }
+        })
+        .catch(function(error) {
+          message.innerHTML = "Error loading user data";
+          console.error("Error:", error);
+        });
+    }
+  </script>
+</head>
+<body>
+  <fieldset>
+    <legend>User Login</legend>
+    <dl>
+      <dt>User Name</dt>
+      <dd><input type="text" id="UserName" /></dd>
+      <dt>Password</dt>
+      <dd><input type="password" id="Password" /></dd>
+      <dd><button onclick="loginClick()">Login</button></dd>
+    </dl>
+  </fieldset>
+  <h2 id="msg" align="center"></h2>
+</body>
+</html>

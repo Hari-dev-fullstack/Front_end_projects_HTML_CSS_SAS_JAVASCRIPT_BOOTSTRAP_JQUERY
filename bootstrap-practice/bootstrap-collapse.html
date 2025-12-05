@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Working with the bootstrap display classes using flex display the image as
+      center
+    </title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="container-fluid">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <h3>Netflix - FAQ</h3>
+    <div class="card">
+      <div class="card-header">
+        <button
+          class="w-100 bg-dark text-white"
+          data-bs-target="#next"
+          data-bs-toggle="collapse"
+        >
+          What is next?
+        </button>
+      </div>
+      <div class="card-body collapse bg-dark text-white p-4" id="next">
+        <p>
+          To register for this promotion, you will need to provide your
+          Southwest Rapid Rewards® account number at the time of registration.
+          If you do not have a Rapid Rewards account number, you may register
+          for an account by going online to Southwest.com/rapidrewards to become
+          a Member. Rapid Rewards accounts are free. Member must register for
+          this promotion, book one qualifying round trip or two qualifying
+          one-way Southwest flights during the Promotion Period for travel
+          during the Travel Period, and fly during the Travel Period.
+          Registration must be completed prior to booking and commencement of
+          travel. Valid on new qualifying flights booked during the Promotion
+          Period for travel during the Travel Period and flown within the Travel
+          Period.
+        </p>
+      </div>
+    </div>
+    <h3>Product Details</h3>
+    <div>
+      <dl>
+        <dt>Name</dt>
+        <dd>Nike Casuals</dd>
+        <dt>
+          <button
+            class="btn btn-primary"
+            data-bs-target="#preview"
+            data-bs-toggle="collapse"
+          >
+            Preview - Toggle
+          </button>
+        </dt>
+        <dd>
+          <div class="collapse show fade" id="preview">
+            <img
+              src="../Public/Images/image1.jpg"
+              alt="flower"
+              width="200px"
+              height="200px"
+            />
+          </div>
+        </dd>
+      </dl>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work with the charcodeAt</title>
+    <script>
+      function verifyInput() {
+        var username = document.getElementById("userid").value
+        var userError = document.getElementById("userError")
+        var firstValue = username.charCodeAt(0)
+        if (firstValue >= 65 && firstValue <= 90) {
+          userError.innerHTML = ""
+        } else {
+          userError.innerHTML =
+            "Name must starts with uppercase letters only".fontcolor('red')
+        }
+      }
+    </script>
+  </head>
+  <body>
+      User Name :
+      <input onblur="verifyInput()" type="text" id="userid" />
+      <div id="userError">
+    
+    </div>
+    
+  </body>
+</html>

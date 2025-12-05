@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design a cards side by side</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script>
+        function BodyLoad(){
+            fetch("../Data/products.json")
+            .then (function(response){
+                return response.json();
+            })
+            .then (function(data){
+                for(var item of data)
+                {
+                var div = document.createElement("div");
+                div.className = "card m-2 p-2";
+                div.style.width = "400px";
+                div.innerHTML = `
+                <img src=${item.photo} height="150" class="card-img-top">
+                <div class="card-header">
+                <h2>${item.Name}</h2>
+                <p>${item.Price}</p>
+                </div>
+                <div class="card-footer">
+                <button class="btn btn-danger w-100">Add to Cart</button>
+                </div>
+                `;
+                document.getElementById("catalog").appendChild(div);
+            }
+            })
+        }
+    </script>
+</head>
+<body onload="BodyLoad()" class="container-fluid">
+    <h2>Products catalog</h2>
+    <div id="catalog" class="d-flex flex-row-reverse justify-content-between">
+
+    </div>
+</body>
+</html>

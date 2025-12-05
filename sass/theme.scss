@@ -1,0 +1,9 @@
+@use "variables";
+@use "buttons";
+@use "lists";
+body{
+    font-family: arial;
+    box-shadow: variables.$shadow;
+    height:200px;
+    padding: variables.$padding;
+}

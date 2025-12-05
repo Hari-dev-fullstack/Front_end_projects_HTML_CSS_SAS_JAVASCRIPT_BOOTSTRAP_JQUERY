@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date format</title>
+    <script>
+        var mfd = new Date("2025-04-10"); //here we initialize the date 
+        mfd.setDate(11); // set the date by setDate() method
+        document.write(mfd.toLocaleDateString()); //This method is used to dislay the date short format on browser
+
+        function showDate(){
+            var now = new Date(); // here we declare the current date 
+            var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]; // mentioned the all the weeks
+            var months = ["Jan","Feb","Mar","Apr","May",]; //metioned all the months
+            document.getElementById("date").innerHTML = `${days[now.getDay()]} ${now.getDate()} 
+            ${months[now.getMonth()]},
+            ${now.getFullYear()}`  
+            // so here we are going to display the date,months and year dynamically by using methods inside a date id span
+        }
+        function showTime(){
+            var now = new Date();
+            document.getElementById("time").innerHTML = now.toLocaleTimeString();
+            /* toLocaleTimeString() this method is used to display the time whenever body loads that exact time only 
+            it will print on the browser*/
+            
+        }
+        /* Using this function I'm going to declare the another btn-group and like msg and icon because based on time 
+        i want to display the message and that related icons on browser, so here i declare the 2 date and hour variables 
+        and then i access the msg and icon based on id to display inside of those id's and implement the if condition 
+        as per the time schdeule and implement the logic*/
+        function showMsg(){
+            var now = new Date();
+            var hrs = now.getHours();
+            var msg = document.getElementById("msg");
+            var icon = document.getElementById("icon");
+            if(hrs>=0 && hrs<=12){
+                msg.innerHTML = "Good Morning..!";
+                icon.className = "bi bi-brightness-alt-high"
+            } else if(hrs>=12 && hrs<=17){
+                msg.innerHTML = "Good Afternoon..!";
+                icon.className = "bi bi-brightness-high"
+            } else if(hrs>=17 && hrs<=23){
+                msg.innerHTML = "Good Ebening..!";
+                icon.className = "bi bi-cloud-sun-fill"
+            }
+        }
+        function bodyLoad(){
+            showDate();
+            setInterval(showTime,1000); 
+            /* here setInterval is the timer event in js,  which accept the showTime functionName and TimeInterval we give 
+            as 1000milsec because 1milisec = 1000 milisec 
+            and This interval will excute that function everysecond,
+             */
+             showMsg();
+        }
+    </script>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+</head>  
+<body onload="bodyLoad()" class="container-fluid">
+    <div class="btn-toolbar bg-danger mt-2 justify-content-between">
+        <!-- //so here i'm going to create the toolbar so that i use the class as btn-toolbar isnide the btn-toolbar  
+        i'm going to create the btn-group class -->
+        <div class="btn-group">
+            <button class="btn btn-danger">Home</button>
+            <button class="btn btn-danger">Electronics</button>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-danger"><span id="msg"></span></button>
+            <button class="btn btn-danger"><span id="icon"></span></button>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-danger"><span id="date"></span></button>
+            <button class="btn btn-danger"><span id="time"></span></button>
+        </div>
+    </div>
+</body>
+</html> 

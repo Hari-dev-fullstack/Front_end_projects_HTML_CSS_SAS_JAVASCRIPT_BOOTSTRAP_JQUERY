@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dynamically create the HTML page</title>
+    <script>
+        function ImageOpen(){
+            var pic = document.createElement("img");
+            pic.width = "100";
+            pic.height = "100";
+            pic.border = "1";
+            pic.style.marginTop = "60px";
+            pic.src = "../Public/Images/card1.png";
+            document.getElementById("container").appendChild(pic);
+        }
+    </script>
+</head>
+<body>
+    <button onclick="ImageOpen()">Create image</button>
+    <div id="container">
+        
+    </div>
+</body>
+</html>

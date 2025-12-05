@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with the parse float</title>
+    <script>
+        function buttonClick(){
+            var age = document.getElementById("age").value;
+            document.getElementById("msg").innerHTML = (parseFloat(age) +1);
+        }
+    </script>
+</head>
+<body>
+    age:
+    <input type="number" min="10" max="40" step="0.5" id="age">
+    <button onclick="buttonClick()">Caluclate</button>
+    <span id="msg"></span>
+</body>
+</html>

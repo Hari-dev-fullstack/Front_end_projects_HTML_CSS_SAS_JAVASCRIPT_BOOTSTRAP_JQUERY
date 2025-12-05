@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the hoisting</title>
+    <script type="text/javascript">
+      "use strict"
+      function f1() {
+        x = 10
+        var x //hoisting
+        if (x == 10) {
+          var y = 20
+          var y = 30
+        }
+        document.write("X value is :" + x + "<br>" + "Y value is : " + y)
+      }
+      f1()
+    </script>
+  </head>
+  <body></body>
+</html>

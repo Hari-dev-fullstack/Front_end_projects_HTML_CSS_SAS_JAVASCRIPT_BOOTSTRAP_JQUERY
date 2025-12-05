@@ -1,0 +1,139 @@
+/* $heading:2px solid tomato;
+$backclr:black;
+$center:center;
+
+.html-cls{
+    border:$heading;
+    background-color:$backclr;
+    color:white;
+
+    h2{
+        font-size:large;
+        font-style:arial;
+        font-weight: bold;
+        font-style: italic;
+        text-align: $center;
+    }
+    p{
+        text-align: center;
+    }
+    
+}
+.javascript-cls{
+    border:2px solid tomato;
+    background-color:$backclr;
+    color:white;
+    h2{
+    font-size:large;
+    font-style:arial;
+    font-weight: bold;
+    font-style: italic;
+    text-align:center;
+ }
+    p{
+        text-align: center;
+    }
+}  
+
+$themeColor:green;
+$border:16px;
+
+@if $themeColor==red{
+    .container{
+        box-shadow:2px 2px 2px rgb(226, 157, 157);
+       padding:20px;
+       margin-top: 100px;
+
+    h2{
+        text-align:center;
+        font-size:large;
+        font-weight: bold;
+        font-style: italic;
+        color:rgb(172, 11, 11);
+    }
+    p{
+        text-align:center;
+        font-size:medium;
+        font-weight: bold;
+        font-style: italic;
+        color:rgb(87, 34, 34);
+    }
+  }
+}
+@else if $themeColor==green {
+    .container{
+        box-shadow:2px 2px 2px rgb(91, 168, 126);
+        padding:20px;
+
+    h2{
+        text-align:center;
+        font-size:large;
+        font-weight: bold;
+        font-style: italic;
+        color:rgb(11, 172, 51);
+    }
+    p{
+        text-align:center;
+        font-size:medium;
+        font-weight: bold;
+        font-style: italic;
+        color:rgb(34, 87, 65);
+    }
+  }
+}
+
+@if $border>15{
+    .container{
+    border:$border solid black;
+    
+    h2{
+        border:$border - 10 solid black;
+    }
+  }
+}
+@else if $border<15{
+    .container{
+    border:2px solid black;
+    h2{
+        border:none;
+    }
+  }
+} 
+
+@for $i from 1 through 5 {
+    .box-#{$i} {
+       margin-left: $i * 200px;
+    }
+    .para-#{$i} {
+       font-size:20px * $i
+    }
+   } 
+    
+   
+   
+   @mixin imageEffects($start,$end){
+    @if $start>=2{
+        .box-1{
+            float:left;
+        }
+        .box-2{
+            float:right;
+        }
+    }
+    @for $i from $start through $end {
+        .box-#{$i} {
+        margin-left: $i * 100px;
+     }
+    }
+} 
+@include imageEffects(3,5); 
+
+
+
+
+@function SetBorder($size){
+    @return $size solid black;
+}
+div{
+    border:SetBorder(10px);
+} */

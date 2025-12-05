@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working with the global variables</title>
+    <script>
+      var x = 10
+      let y = 20
+      const z = 30
+      function f1() {
+        window.m = 10
+        document.write(
+          "F1 value is : " +
+            x +
+            "</br>" +
+            "Y value is : " +
+            y +
+            "</br>" +
+            "Z value is :" +
+            z +
+            "</br>"
+        )
+      }
+
+      function f2() {
+        document.write(
+          "F2 value is : " +
+            x +
+            "</br>" +
+            "Y value is : " +
+            y +
+            "</br>" +
+            "Z value is :" +
+            z +
+            "</br>" +
+            "M value is : " +
+            m +
+            "</br>"
+        )
+      }
+      f1()
+      f2()
+    </script>
+  </head>
+  <body></body>
+</html>
